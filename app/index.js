@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePhoto } from "../contexts/PhotoContext";
 import { useAuth } from "../contexts/AuthContext";
 import { Button } from "../components/ui/Button";
-import { BrandColors, Spacing, BorderRadius, Typography, Shadows, currentTheme } from "../constants/theme";
+import { BrandColors, NeutralColors, Spacing, BorderRadius, Typography, Shadows, currentTheme } from "../constants/theme";
 
 export default function CameraScreen() {
   const { isAuthenticated } = useAuth();
