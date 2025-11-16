@@ -52,7 +52,29 @@ export default function ResultScreen() {
             content: [
               {
                 type: "text",
-                text: "Analyze this meal image and provide:\n1. A list of all food items visible\n2. Estimated calories\n3. Nutritional information (macros: protein, carbs, fats)\n4. Health tips or recommendations\n\nBe concise and helpful.",
+                text: `Analyze this meal image and provide a comprehensive analysis in the following format:
+
+**Food Items:**
+[List all visible food items]
+
+**Nutritional Information:**
+- Calories: [estimate]
+- Protein: [grams]
+- Carbs: [grams]
+- Fats: [grams]
+
+**Ingredients Analysis:**
+[Identify key ingredients and note any concerning additives, seed oils, or artificial ingredients]
+
+**Health Score:** [Rate 1-10 with brief explanation]
+
+**Health Tips:**
+[Provide 2-3 actionable health recommendations]
+
+**Healthier Alternatives:**
+[Suggest 2-3 healthier alternative options if applicable]
+
+Be detailed and focus on helping users make informed food choices.`,
               },
               {
                 type: "image_url",
@@ -63,7 +85,7 @@ export default function ResultScreen() {
             ],
           },
         ],
-        max_tokens: 500,
+        max_tokens: 800,
       });
 
       const content = response.choices[0]?.message?.content;
@@ -140,15 +162,30 @@ export default function ResultScreen() {
 
         {/* Analysis Results */}
         {analysis && !loading && (
-          <Card style={styles.analysisCard} elevated>
-            <View style={styles.analysisHeader}>
-              <Text style={styles.analysisIcon}>📊</Text>
-              <Text style={styles.analysisTitle}>Analysis Results</Text>
-            </View>
-            <View style={styles.analysisContent}>
-              <Text style={styles.analysisText}>{analysis}</Text>
-            </View>
-          </Card>
+          <>
+            <Card style={styles.analysisCard} elevated>
+              <View style={styles.analysisHeader}>
+                <Text style={styles.analysisIcon}>📊</Text>
+                <Text style={styles.analysisTitle}>Analysis Results</Text>
+              </View>
+              <View style={styles.analysisContent}>
+                <Text style={styles.analysisText}>{analysis}</Text>
+              </View>
+            </Card>
+
+            {/* Health Score Badge */}
+            {analysis.includes('Health Score:') && (
+              <Card style={styles.healthScoreCard} elevated>
+                <View style={styles.healthScoreHeader}>
+                  <Text style={styles.healthScoreIcon}>⭐</Text>
+                  <Text style={styles.healthScoreLabel}>Health Score</Text>
+                </View>
+                <Text style={styles.healthScoreNote}>
+                  Check the analysis above for your detailed health score and recommendations
+                </Text>
+              </Card>
+            )}
+          </>
         )}
 
         {/* Action Buttons */}
@@ -264,5 +301,30 @@ const styles = StyleSheet.create({
   actionsContainer: {
     paddingHorizontal: Spacing.md,
     marginTop: Spacing.md,
+  },
+  healthScoreCard: {
+    margin: Spacing.md,
+    marginTop: 0,
+    backgroundColor: BrandColors.secondary + '10',
+    borderWidth: 1,
+    borderColor: BrandColors.secondary + '30',
+  },
+  healthScoreHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+    gap: Spacing.sm,
+  },
+  healthScoreIcon: {
+    fontSize: 24,
+  },
+  healthScoreLabel: {
+    ...Typography.h4,
+    color: BrandColors.secondary,
+  },
+  healthScoreNote: {
+    ...Typography.caption,
+    color: currentTheme.textSecondary,
+    lineHeight: 20,
   },
 });

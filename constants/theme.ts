@@ -5,13 +5,13 @@
 
 import { Platform } from 'react-native';
 
-// Primary Brand Colors
+// Primary Brand Colors - Light Theme Optimized
 export const BrandColors = {
-  primary: '#6366F1', // Indigo
-  primaryDark: '#4F46E5',
-  primaryLight: '#818CF8',
-  secondary: '#10B981', // Emerald
-  accent: '#F59E0B', // Amber
+  primary: '#4F46E5', // Indigo - Clean, professional
+  primaryDark: '#4338CA',
+  primaryLight: '#6366F1',
+  secondary: '#10B981', // Emerald - Health & wellness
+  accent: '#F59E0B', // Amber - Attention/warnings
 };
 
 // Neutral Colors
@@ -78,8 +78,8 @@ export const Colors = {
   },
 };
 
-// Use dark theme as default
-export const currentTheme = Colors.dark;
+// Use light theme as default - Clean, modern light theme
+export const currentTheme = Colors.light;
 
 // Spacing Scale
 export const Spacing = {
